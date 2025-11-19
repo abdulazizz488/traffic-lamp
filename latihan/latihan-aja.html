@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+    .contoh{
+        color: slateblue;
+        font-size: 50px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+    }
+
+    .contoh.kecil{
+        font-size: 30px;
+    }
+
+    .contoh.lebih-besar{
+        font-size: 100px;
+    }
+
+    .tombol{
+        cursor: pointer;
+        padding: 17px;
+        color: cornsilk;
+        background-color: darkblue;
+        border: 2px solid rgb(6, 142, 253);
+        border-radius: 10px;
+    }
+
+    .tombol:active{
+        background-color: cornflowerblue;
+        transform: translateY(5px);
+        box-shadow: 3px 5px 3px rgba(0, 0, 255, 0.34);
+    }
+
+
+
+</style>
+
+<body>
+    
+
+    <div class="contoh">Isi dari contoh</div>
+    <button class="tombol" id="tombol-kecil">Jadi Kecil</button>
+    <button class="tombol" id="tombol-besar">Jadi Besar</button>
+    <button class="tombol" id="tombol-reset">Reset</button>
+    <button class="tombol" id="tombol-toggle">Toggle</button>
+
+
+    <script>
+        const tombolKecil = document.getElementById("tombol-kecil")
+        const tombolBesar = document.getElementById("tombol-besar")
+        const tombolReset = document.getElementById("tombol-reset")
+        const tombolToggle = document.getElementById("tombol-toggle")
+
+        let contoh = document.getElementsByClassName("contoh")
+
+        tombolKecil.addEventListener("click", function () {
+            contoh[0].classList.add("kecil");
+            contoh[0].classList.remove("lebih-besar")
+        });
+
+        tombolBesar.addEventListener("click", function () {
+            contoh[0].classList.add("lebih-besar");
+            contoh[0].classList.remove("kecil")
+        })
+
+
+        tombolReset.addEventListener("click", function () {
+            contoh[0].classList.remove("kecil");
+            contoh[0].classList.remove("lebih-besar")
+        })
+
+        tombolToggle.addEventListener("click", function () {
+            contoh[0].classList.toggle("kecil")
+        })
+    </script>
+</body>
+</html>

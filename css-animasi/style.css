@@ -1,0 +1,105 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h2 {
+    font-weight: bold;
+}
+
+p {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.container {
+
+    text-align: center;
+    background: slateblue;
+    padding: 2em;
+    /* 1 em = 16px */
+    border-radius: 15px;
+    box-shadow: 0px 10px 30px darkgray;
+
+}
+
+.lampu-traffic {
+
+    background: rgb(31, 31, 31);
+    width: 120px;
+    margin: 0 auto 2em;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 15px rgb(53, 53, 53);
+}
+
+.lampu {
+
+    width: 80px;
+    height: 80px;
+    margin: 15px auto;
+    border-radius: 50%;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+
+}
+
+.lampu.merah {
+    background: red;
+}
+
+.lampu.kuning {
+    background: yellow;
+}
+
+.lampu.hijau {
+    background: limegreen;
+}
+
+.lampu.nyala {
+    opacity: 1;
+    box-shadow: 0 0 30px currentColor;
+    animation: kedip 0.5s ease-in-out;
+}
+
+@keyframes kedip {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.kontrol,
+.kontrol-manual {
+    margin: 1em 0;
+}
+
+.tombol {
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 15px;
+    border: 1px solid black;
+    background-color: skyblue;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: backround-color 0.1s ease;
+}
+
+/* klo di klik berubah */
+.tombol:active {
+    background-color: snow;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    transform: translateY(5px);
+}
+
+.tombol.manual {
+    background-color: seagreen;
+    transition: backround-color 0.5s ease;
+}
+
+.tombol.manual:active {
+    background-color: springgreen;
+}
